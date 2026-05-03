@@ -1,0 +1,89 @@
+/* Tablet (iPad Air) — larger touch targets */
+@media (pointer: coarse), (min-width: 768px) {
+  :root {
+    --icon-size: var(--icon-size-tablet);
+    --float-offset: 12px;
+  }
+
+  .tool-btn {
+    width: var(--icon-size-tablet);
+    height: var(--icon-size-tablet);
+  }
+
+  .icon-btn {
+    width: var(--icon-size-tablet);
+    height: var(--icon-size-tablet);
+  }
+
+  .color-swatch {
+    width: 36px;
+    height: 36px;
+  }
+
+  .color-wheel-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .color-bar-canvas {
+    height: 36px;
+  }
+
+  .size-slider {
+    width: 100px;
+    height: 8px;
+  }
+
+  .size-slider::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+  }
+
+  .size-preview {
+    width: 30px;
+    height: 30px;
+  }
+
+  .dialog-btn {
+    min-height: 50px;
+    padding: 14px 36px;
+    font-size: 17px;
+  }
+}
+
+/* Portrait: toolbar moves to top horizontally */
+@media (orientation: portrait) {
+  .floating-toolbar {
+    top: calc(48px + var(--safe-top) + var(--float-offset));
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    padding: 4px 6px;
+  }
+
+  .toolbar-divider {
+    width: 1px;
+    height: 28px;
+    margin: 0 2px;
+  }
+
+  .floating-bottom-bar {
+    left: calc(var(--float-offset) + var(--safe-left));
+    right: calc(var(--float-offset) + var(--safe-right));
+    transform: none;
+    max-width: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 6px 8px;
+    gap: 6px;
+  }
+
+  .color-picker {
+    flex-wrap: wrap;
+  }
+}
+
+/* PWA standalone mode */
+@media (display-mode: standalone) {
+  /* Safe area insets already handled in floating element positioning */
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="儿童画板" />
+  <meta name="theme-color" content="#FF6B6B" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-192.png" />
+  <title>儿童画板</title>
+  <link rel="stylesheet" href="/src/styles/main.css" />
+  <link rel="stylesheet" href="/src/styles/responsive.css" />
+</head>
+<body>
+  <div id="app" class="app">
+    <!-- Canvas: full viewport -->
+    <div id="canvas-container" class="canvas-container">
+      <canvas id="drawing-canvas"></canvas>
+    </div>
+
+    <!-- Floating header: gallery + new (top-right) -->
+    <div id="floating-header" class="floating-header">
+      <button id="btn-gallery" class="icon-btn" title="我的画作">
+        <svg viewBox="0 0 24 24" width="28" height="28"><rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor"/><rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor"/><rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor"/><rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-new" class="icon-btn" title="新建">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <!-- Floating toolbar: tools + actions (left pill) -->
+    <aside id="toolbar" class="floating-toolbar">
+      <button class="tool-btn active" data-tool="brush" title="画笔">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 000-1.41l-2.34-2.34a1 1 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="eraser" title="橡皮擦">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M15.14 3c-.51 0-1.02.2-1.41.59L2.59 14.73c-.78.78-.78 2.05 0 2.83l3.85 3.85c.39.39.9.59 1.41.59h5.29l7.27-7.27c.78-.78.78-2.05 0-2.83L15.14 3zm-2.86 16H8.56L4.71 15.14 13.72 6.13l5.15 5.15L12.28 19z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="fill" title="填充">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M16.56 8.94L7.62 0 6.21 1.41l2.38 2.38-5.15 5.15a1.49 1.49 0 000 2.12l5.5 5.5c.29.29.68.44 1.06.44s.77-.15 1.06-.44l5.5-5.5c.59-.58.59-1.53 0-2.12zM5.21 10L10 5.21 14.79 10H5.21zM19 11.5s-2 2.17-2 3.5c0 1.1.9 2 2 2s2-.9 2-2c0-1.33-2-3.5-2-3.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="tool-btn" data-tool="template" title="模板">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z" fill="currentColor"/></svg>
+      </button>
+      <div class="toolbar-divider"></div>
+      <button id="btn-undo" class="tool-btn" title="撤销">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M12.5 8c-2.65 0-5.05.99-6.9 2.6L2 7v9h9l-3.62-3.62c1.39-1.16 3.16-1.88 5.12-1.88 3.54 0 6.55 2.31 7.6 5.5l2.37-.78C21.08 11.03 17.15 8 12.5 8z" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-redo" class="tool-btn" title="重做">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M18.4 10.6C16.55 8.99 14.15 8 11.5 8c-4.65 0-8.58 3.03-9.96 7.22L3.9 16c1.05-3.19 4.05-5.5 7.6-5.5 1.95 0 3.73.72 5.12 1.88L13 16h9V7l-3.6 3.6z" fill="currentColor"/></svg>
+      </button>
+      <div class="toolbar-divider"></div>
+      <button id="btn-clear" class="tool-btn" title="清空">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z" fill="currentColor"/></svg>
+      </button>
+      <button id="btn-save" class="tool-btn" title="保存">
+        <svg viewBox="0 0 24 24" width="32" height="32"><path d="M17 3H5c-1.11 0-2 .9-2 2v14c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V7l-4-4zm-5 16c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm3-10H5V5h10v4z" fill="currentColor"/></svg>
+      </button>
+    </aside>
+
+    <!-- Floating bottom bar: color + size only -->
+    <footer id="bottom-bar" class="floating-bottom-bar">
+      <div id="color-picker" class="color-picker"></div>
+      <div class="bar-divider"></div>
+      <div id="size-picker" class="size-picker"></div>
+    </footer>
+
+    <!-- 确认弹层 -->
+    <div id="confirm-dialog" class="dialog-overlay hidden">
+      <div class="dialog">
+        <p id="confirm-msg" class="dialog-msg"></p>
+        <div class="dialog-btns">
+          <button id="confirm-cancel" class="dialog-btn cancel">取消</button>
+          <button id="confirm-ok" class="dialog-btn ok">确定</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 画作列表：独立全屏页面 -->
+  <div id="gallery-page" class="gallery-page hidden">
+    <header class="gallery-page-header">
+      <button id="gallery-back" class="icon-btn" title="返回">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor"/></svg>
+      </button>
+      <h2>我的画作</h2>
+    </header>
+    <div id="gallery-grid" class="gallery-grid"></div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
