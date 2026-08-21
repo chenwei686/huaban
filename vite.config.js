@@ -2,7 +2,7 @@ import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: '/huaban/',
+  base: '/huaban/dist/',
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',

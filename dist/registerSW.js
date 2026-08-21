@@ -1,1 +1,1 @@
-if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/huaban/sw.js', { scope: '/huaban/' })})}
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/huaban/dist/sw.js', { scope: '/huaban/dist/' })})}
